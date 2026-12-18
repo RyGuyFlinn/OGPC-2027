@@ -9,6 +9,9 @@ public class ColorPickup : MonoBehaviour
         if (other.tag == "Player")
         {
             Debug.Log("Color Pick up: " + itemColor.ToString());
+
+            GameObject.Find("Player").GetComponent<RadialMenuController>().SetColorActive(itemColor);
+            
             Destroy(this.gameObject);
         }
     }
